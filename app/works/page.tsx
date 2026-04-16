@@ -8,6 +8,7 @@ interface IItems {
     description: string
     tech: string[]
     category: string[]
+    projectUrl?: string
 }
 
 interface ICategory {
@@ -19,6 +20,35 @@ interface ICategory {
 const category: string[] = ['frontend', 'backend']
 
 const items: IItems[] = [
+    {
+        title: 'Flowershop POS — Full‑Stack Point‑of‑Sale for Florists',
+        imgSrc: '/projects/flowershop-dashboard-desktop.png',
+        description:
+            'A production-ready monorepo POS system built for flower shops that handles inventory, products, categories, customers, sales/receipts, role-based authentication, and a dashboard + POS interface; frontend is a responsive Next.js/React app and backend is a TypeScript Express API using MongoDB (Mongoose). Designed for developer productivity with shared UI packages, Turborepo, and containerized deployments.',
+        tech: [
+            'Next.js (React)',
+            'Typescript',
+            'Tailwind CSS',
+            'Node.js',
+            'MongoDB',
+            'Express.js',
+            'Zustand',
+            'TanStack Query',
+            'Turborepo (monorepo)',
+            'Docker',
+        ],
+        projectUrl: 'https://flowershop-pos-web.vercel.app',
+        category: ['frontend', 'backend'],
+    },
+    {
+        title: 'A Plus Construction & Development Corp.',
+        imgSrc: '/projects/apcdcorp.webp',
+        description:
+            'Known for its reliability,professionalism and integrity. Providing highest level of service to clients. Aim to develop mutually beneficial partnership with our clients and empowering our people.',
+        tech: ['React', 'Typescript', 'Styled-components', 'Node.js', 'MongoDB', 'Express.js'],
+        category: ['frontend', 'backend'],
+        projectUrl: 'https://apcd-web.vercel.app',
+    },
     {
         title: 'Thesis Title Generator',
         imgSrc: '/projects/thesis-title-generator.webp',
@@ -100,14 +130,6 @@ const items: IItems[] = [
         category: ['frontend'],
     },
     {
-        title: 'A Plus Construction & Development Corp.',
-        imgSrc: '/projects/apcdcorp.webp',
-        description:
-            'Known for its reliability,professionalism and integrity. Providing highest level of service to clients. Aim to develop mutually beneficial partnership with our clients and empowering our people.',
-        tech: ['React', 'Typescript', 'Styled-components', 'Node.js', 'MongoDB', 'Express.js'],
-        category: ['frontend', 'backend'],
-    },
-    {
         title: 'Simple Todo App',
         imgSrc: '/projects/todo-app.webp',
         description:
@@ -144,7 +166,18 @@ const ProjectItem = ({ item }: { item: IItems }) => {
         <div className="group border-2 p-4 rounded flex flex-col justify-between hover:border-custom-fuchsia transition-all">
             <div>
                 <h3 className="group-hover:text-custom-fuchsia text-sm font-semibold mb-2.5 transition-all">
-                    {item.title}
+                    {item.projectUrl ? (
+                        <a
+                            href={item.projectUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block w-full text-current"
+                        >
+                            {item.title}
+                        </a>
+                    ) : (
+                        item.title
+                    )}
                 </h3>
 
                 <div className="relative h-[262]">
