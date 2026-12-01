@@ -4,8 +4,10 @@ import { useState } from 'react'
 import Image from 'next/image'
 interface IItems {
     title: string
-    imgSrc: string
+    imgSrc?: string
+    label?: string
     description: string
+    highlights?: string[]
     tech: string[]
     category: string[]
     projectUrl?: string
@@ -17,9 +19,67 @@ interface ICategory {
     handleCategory: (value: string) => void
 }
 
-const category: string[] = ['frontend', 'backend']
+const category: string[] = ['ai & tooling', 'frontend', 'backend']
 
 const items: IItems[] = [
+    {
+        title: 'Qtech AI Agent Office',
+        label: 'Flagship · Node · Three.js · Claude Code headless',
+        description:
+            'A local web app where four AI agents each staff one desk of the UI department: Spec Author, MR Reviewer, Builder / Fixer and Liaison. You assign a task and the right agent picks it up straight away. A 3D office shows who is working and who is waiting on you.',
+        highlights: [
+            'Node server with no dependencies. It runs headless Claude Code workers and streams live state to the floor over SSE.',
+            'Draft-first by design: a tool allow-list means a worker physically cannot post. Every reply lands as a preview for you to approve or discard.',
+            'Watches Slack for mentions and drafts replies automatically, so QA questions get answered faster.',
+        ],
+        tech: ['Agent orchestration', 'SSE', 'Three.js', 'Human-in-the-loop'],
+        category: ['ai & tooling', 'backend'],
+    },
+    {
+        title: '/qt-check',
+        label: 'Slack app · Vercel',
+        description:
+            'QA describes a UI problem in Slack. The command replays it against the Back Office API and says whether the UI or the backend owns it, with no UI dev clicking through the app.',
+        highlights: [
+            'Parses plain-English reports and picks only from checks that exist.',
+            'Points out when the API result contradicts the report.',
+        ],
+        tech: ['Defect triage', 'Node', 'Slack API'],
+        category: ['ai & tooling', 'backend'],
+    },
+    {
+        title: '/qt-versions',
+        label: 'Slack app · Vercel',
+        description:
+            'Answers "what version is every component in this sprint at?" with a native Slack table that pastes cleanly into Sheets, Confluence or Jira.',
+        highlights: [
+            "Merges both teams' sprints into one view.",
+            'Shows ticket counts and changed components for each sprint.',
+        ],
+        tech: ['Release tooling', 'Node', 'Slack API'],
+        category: ['ai & tooling', 'backend'],
+    },
+    {
+        title: 'Smart BO Query Agent',
+        label: 'Next.js 15 · TypeScript · LLM',
+        description:
+            'Support staff ask about customer data in plain English. An AI layer turns the question into Back Office API parameters and explains the result. No SQL needed.',
+        tech: ['Next.js', 'Tailwind', 'Prompt design'],
+        category: ['ai & tooling', 'frontend'],
+    },
+    {
+        title: 'Deployments and infrastructure',
+        label: 'DevOps · Ansible · AWS · Bitbucket Pipelines',
+        description:
+            'I ship my own front-end releases instead of handing them off. I take Back Office builds and hotfixes from the build all the way to running environments.',
+        highlights: [
+            '25 changes to the Ansible infra repo: container image versions and hotfix releases for the dev and integration environments, each through a reviewed PR.',
+            'NGINX IP allow-list changes through the GitOps flow: feature branch, PR, then a Bitbucket pipeline that validates the IPs and deploys with Docker, AWS ECR and Ansible.',
+            'Deploy and run my two Slack apps on Vercel serverless functions, with environment scripts plus dry-run and self-test checks.',
+        ],
+        tech: ['Ansible', 'Docker', 'AWS ECR', 'CI/CD', 'Vercel'],
+        category: ['ai & tooling'],
+    },
     {
         title: 'Flowershop POS — Full‑Stack Point‑of‑Sale for Florists',
         imgSrc: '/projects/flowershop-dashboard-desktop.png',
@@ -180,19 +240,36 @@ const ProjectItem = ({ item }: { item: IItems }) => {
                     )}
                 </h3>
 
-                <div className="relative h-[262]">
-                    <Image
-                        fill
-                        loading="eager"
-                        src={item.imgSrc}
-                        alt={item.title}
-                        sizes="auto"
-                        className="rounded object-cover"
-                        quality={75}
-                    />
-                </div>
+                {item.imgSrc ? (
+                    <div className="relative h-[262]">
+                        <Image
+                            fill
+                            loading="eager"
+                            src={item.imgSrc}
+                            alt={item.title}
+                            sizes="auto"
+                            className="rounded object-cover"
+                            quality={75}
+                        />
+                    </div>
+                ) : (
+                    item.label && (
+                        <p className="inline-block text-[10px] uppercase tracking-wider px-2 py-1 rounded bg-custom-fuchsia/10 text-custom-fuchsia">
+                            {item.label}
+                        </p>
+                    )
+                )}
 
                 <p className="text-xs my-2.5">{item.description}</p>
+                {item.highlights && (
+                    <ul className="mb-2.5 pl-4">
+                        {item.highlights.map((highlight) => (
+                            <li key={highlight} className="text-xs list-disc mb-1">
+                                {highlight}
+                            </li>
+                        ))}
+                    </ul>
+                )}
             </div>
             <div className="w-full flex flex-wrap gap-2 text-xs">
                 {item.tech.map((tech) => (
@@ -221,7 +298,7 @@ const Projects = ({ category }: { category: string }) => {
 }
 
 export default function Page() {
-    const [category, setCategory] = useState<string>('frontend')
+    const [category, setCategory] = useState<string>('ai & tooling')
 
     const handleCategory = (value: string) => {
         setCategory(value)

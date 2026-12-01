@@ -14,7 +14,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
     title: 'Arjay Marquez',
     description:
-        'I am a Frontend Developer with 4 years of experience and a passion for building seamless digital experiences. I am currently evolving into a Full-Stack Developer using the MERN stack, backed by a basic foundation in CI/CD practices.',
+        'Mid Frontend Developer with five years of React. I build the spec-driven AI workflow my team ships with: Claude Code skills and agents, plus the tests and review gates that keep their output honest.',
 }
 
 export default function RootLayout({
