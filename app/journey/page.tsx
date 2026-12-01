@@ -7,9 +7,15 @@ interface IJourneyItem {
 
 const items: IJourneyItem[] = [
     {
-        title: 'React Frontend Developer | (PART-TIME)',
-        company: 'Gigz Official',
-        date: 'Jun 2021 - August 2021',
+        title: 'MERN Stack Developer | (FREELANCE)',
+        company: 'A Plus Construction and Development Corp.',
+        date: 'Mar 2021 - Jun 2021',
+        responsibilities: ['Built the company website end to end with React, TypeScript, Node.js, Express and MongoDB'],
+    },
+    {
+        title: 'Frontend Developer (React) | (PART-TIME)',
+        company: 'Gigz Global',
+        date: 'Jun 2021 - Aug 2021',
         responsibilities: [
             'Develop robust and user-friendly application with frontend functionality',
             'Determine placement and layout of site pages based on UI/UX designs provided',
@@ -19,8 +25,8 @@ const items: IJourneyItem[] = [
         ],
     },
     {
-        title: 'Frontend Developer | (FULL-TIME)',
-        company: 'Growth Rocket Inc.',
+        title: 'Frontend Web Developer | (FULL-TIME)',
+        company: 'Growth Rocket',
         date: 'Sep 2021 - Dec 2022',
         responsibilities: [
             'Code web components for the frontend interface',
@@ -31,9 +37,9 @@ const items: IJourneyItem[] = [
         ],
     },
     {
-        title: 'React Frontend Developer | (PART-TIME)',
-        company: 'NxtWork',
-        date: 'Sep 2022 - Jan 2023',
+        title: 'React Developer | (PART-TIME)',
+        company: 'Nxt Work · Australia',
+        date: 'Aug 2022 - Jan 2023',
         responsibilities: [
             'Translate wireframes and PSD Design into functional web app',
             'Work with development teams and managers to ideate software solutions',
@@ -43,9 +49,9 @@ const items: IJourneyItem[] = [
         ],
     },
     {
-        title: 'Frontend Developer(React.js) | (FULL-TIME)',
-        company: 'IAccessVision Inc.',
-        date: 'Jan 2023 - Nov 2024',
+        title: 'Jr. Frontend Developer (React) | (FULL-TIME)',
+        company: 'iAccess Vision Inc.',
+        date: 'Jan 2023 - Oct 2024',
         responsibilities: [
             'Develop a ReactJS-based Web App',
             'Provide input or develop business solutions, estimates, and specifications.',
@@ -55,15 +61,15 @@ const items: IJourneyItem[] = [
         ],
     },
     {
-        title: 'Frontend Developer(React.js) | (FULL-TIME)',
+        title: 'Mid Frontend Developer (React) | (FULL-TIME)',
         company: 'Greytech Services Inc.',
-        date: 'Nov 2024 - Current',
+        date: 'Nov 2024 - Present · Enterprise Back Office platform',
         responsibilities: [
-            'Develop a ReactJS-based Web App',
-            'Provide input or develop business solutions, estimates, and specifications.',
-            'Understand technical designs provided by Architect and Tech Leads, and see them through the Agile development life cycle.',
-            'Provide technical application support by analyzing and fixing problems.',
-            'Perform technical documentation on current and future designs and features.',
+            'Deliver Back Office features (campaigns, transactions, scheduling, reporting filters) in React, TypeScript, MUI and Redux.',
+            'Built a spec-driven AI workflow for the UI team: 9 Claude Code skills of my own, adapted team skills, 2 review and triage subagents, and a local multi-agent office app.',
+            'Release Back Office builds and hotfixes to dev and integration through the Ansible infra repo, and handle allow-list changes through Bitbucket Pipelines.',
+            'Own UI test coverage with Vitest, and the data-testid contract the Playwright automation suite depends on.',
+            'Shipped Slack tools that cut back-and-forth with QA and release management.',
         ],
     },
 ]
@@ -103,7 +109,10 @@ const Journey = () => {
 export default function Page() {
     return (
         <div className="flex flex-col items-center lg:w-4xl lg:mx-auto pt-10 mb-10">
-            <h3 className="text-md font-bold mb-5">My Journey</h3>
+            <h3 className="text-md font-bold mb-2">My Journey</h3>
+            <p className="text-xs text-gray-500 mb-5 text-center">
+                Five years of React, from freelance MERN work to a production Back Office.
+            </p>
             <Journey />
         </div>
     )
