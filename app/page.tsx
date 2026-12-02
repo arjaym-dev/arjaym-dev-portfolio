@@ -1,13 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-const stats: { value: string; label: string }[] = [
-    { value: '1,388', label: 'commits to the Back Office UI since Nov 2024' },
-    { value: '233', label: 'Jira tickets delivered in that UI' },
-    { value: '876', label: 'unit test files added or updated' },
-    { value: '9', label: 'Claude Code skills and 2 subagents I wrote' },
-]
-
 export default function Home() {
     const button =
         'inline-block px-[30] py-[15] outline-0 border-2 border-solid rounded-xl hover:border-custom-fuchsia hover:bg-custom-fuchsia/10 transition-all'
@@ -56,18 +49,6 @@ export default function Home() {
                         </Link>
                     </div>
                 </div>
-            </div>
-
-            <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
-                {stats.map((stat) => (
-                    <div
-                        key={stat.label}
-                        className="group border-2 p-4 rounded hover:border-custom-fuchsia transition-all"
-                    >
-                        <p className="text-3xl font-bold text-custom-fuchsia">{stat.value}</p>
-                        <p className="text-xs mt-2">{stat.label}</p>
-                    </div>
-                ))}
             </div>
         </div>
     )
